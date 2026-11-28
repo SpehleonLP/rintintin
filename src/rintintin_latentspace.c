@@ -7,22 +7,9 @@ typedef struct rintintin_input rintintin_tri;
 typedef rintintin_vec3 dvec3;
 typedef rintintin_mat3x3 dmat3;
 
-#ifdef __GNUC__
-    #pragma GCC push_options
-    #pragma GCC optimize("O3,fast-math,finite-math-only")
-    #pragma GCC optimize("no-signed-zeros")
-    #pragma GCC optimize("associative-math")
-    #pragma GCC optimize("no-math-errno")
-    #pragma GCC optimize("unsafe-math-optimizations")
-#elif defined(__clang__)
-    #pragma clang optimize on
-    #pragma clang fp contract(fast)
-#elif defined(_MSC_VER)
-    #pragma optimize("", on)
-    #pragma float_control(precise, off)
-    #pragma float_control(except, off)
-    #pragma fp_contract(on)
-#endif
+// No fast-math here: the cook's RTTN records must be the same bytes on every compiler and
+// target, which is why the build compiles this file with -ffp-contract=off.
+KRE_OPTIMIZE_BEGIN(O3)
 
 
 #define pow2(x) ((x)*(x))
@@ -783,12 +770,4 @@ int rintintin_evaluate_constraints(rintintin_tensor const * it, rintintin_vec3 c
     return rintintin_sym_mat3_classify(&constraint);
 }
 
-#ifdef __GNUC__
-    #pragma GCC pop_options
-#elif defined(__clang__)
-    #pragma clang optimize off
-#elif defined(_MSC_VER)
-    #pragma optimize("", off)
-    #pragma float_control(precise, on)
-    #pragma float_control(except, on)
-#endif
+KRE_OPTIMIZE_END(O3)
