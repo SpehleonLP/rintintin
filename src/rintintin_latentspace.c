@@ -2,6 +2,7 @@
 #include "rintintin_latent_methods.h"
 #include "rintintin_eigen.h"
 #include "rintintin_sqrt.h"
+#include "rintintin_compiler_hints.h"
 
 typedef struct rintintin_input rintintin_tri;
 typedef rintintin_vec3 dvec3;
@@ -9,7 +10,7 @@ typedef rintintin_mat3x3 dmat3;
 
 // No fast-math here: the cook's RTTN records must be the same bytes on every compiler and
 // target, which is why the build compiles this file with -ffp-contract=off.
-KRE_OPTIMIZE_BEGIN(O3)
+RINTINTIN_OPTIMIZE_BEGIN(O3)
 
 
 #define pow2(x) ((x)*(x))
@@ -770,4 +771,4 @@ int rintintin_evaluate_constraints(rintintin_tensor const * it, rintintin_vec3 c
     return rintintin_sym_mat3_classify(&constraint);
 }
 
-KRE_OPTIMIZE_END(O3)
+RINTINTIN_OPTIMIZE_END(O3)
